@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "build": "echo \"Sin paso de compilación\"",
     "test": "node --test test/*.test.js"
   },
   "keywords": [],
