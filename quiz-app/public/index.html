@@ -2,45 +2,529 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B1628">
-  <title>Trivia en Vivo · Dojo Evolve</title>
-  <link rel="icon" href="/img/logo_dojo.png">
-  <link rel="stylesheet" href="/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100E0D">
+  <meta name="description" content="Incognito: trivias, nubes de palabras, votaciones y preguntas anónimas en vivo para clases, talleres y ceremonias Agile. Tu grupo responde desde el celular con un código. Una aplicación de Dojo Evolve.">
+  <title>Incognito · Trivias y actividades en vivo · Dojo Evolve</title>
+  <link rel="icon" href="/img/dojo_mark.png">
+  <style>
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+    @font-face { font-family: "Newsreader"; font-weight: 400; font-display: swap; src: url(/fonts/newsreader-latin-400-normal.woff2) format("woff2"); }
+    @font-face { font-family: "Newsreader"; font-weight: 500; font-display: swap; src: url(/fonts/newsreader-latin-500-normal.woff2) format("woff2"); }
+
+    :root {
+      --bg: #100E0D; --panel: #1C1715; --line: #2E2723; --cream: #FBF6F1; --ink: #1E1A17;
+      --text: #F7F2EE; --soft: #D9CFC8; --muted: #BFB3AB; --quiet: #A79B93;
+      --orange: #F57400; --orange-dk: #C25A00; --blue: #1F6FD1; --purple: #7B3FC4; --green: #17845A;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --sans: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: var(--orange); }
+    img { display: block; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+    .eyebrow { font-size: 12px; letter-spacing: .2em; font-weight: 700; color: var(--orange); text-transform: uppercase; }
+    .light .eyebrow { color: var(--orange-dk); }
+    h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; }
+    h2 { font-size: clamp(34px, 4.2vw, 50px); line-height: 1.06; }
+    h3 { margin: 0; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 700 16px var(--sans); text-decoration: none; border-radius: 12px; padding: 16px 26px; border: 0; cursor: pointer; transition: transform .2s, filter .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-primary { background: var(--orange); color: var(--bg); }
+    .btn-dark { background: var(--bg); color: var(--text); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #FFB27A; outline-offset: 3px; }
+
+    /* Encabezado */
+    .top { position: sticky; top: 0; z-index: 20; background: rgba(16,14,13,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+    .top.scrolled { border-bottom-color: var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand img { width: 40px; height: auto; }
+    .brand b { display: block; font: 400 23px/1 var(--serif); }
+    .brand small { display: block; font-size: 10px; letter-spacing: .22em; color: var(--orange); font-weight: 700; margin-top: 3px; }
+    .nav { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; }
+    .nav a { color: var(--soft); text-decoration: none; }
+    .nav a:hover { color: var(--text); }
+    .nav .login { color: var(--text); font-weight: 600; }
+    .nav .btn { padding: 11px 18px; font-size: 14px; border-radius: 10px; color: var(--bg); }
+    .menu-btn { display: none; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--text); align-items: center; justify-content: center; cursor: pointer; }
+
+    /* Portada */
+    .hero { position: relative; overflow: hidden; }
+    .hero .wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 40px; padding-bottom: 96px; }
+    .hero-copy { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px; position: relative; z-index: 1; }
+    .pill { align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; font-size: 12px; letter-spacing: .14em; color: #FFB27A; font-weight: 700; background: rgba(245,116,0,.12); border: 1px solid rgba(245,116,0,.35); border-radius: 999px; padding: 7px 14px; }
+    .dot { width: 7px; height: 7px; border-radius: 99px; background: var(--orange); animation: blink 1.4s ease-in-out infinite; }
+    .hero h1 { font-size: clamp(44px, 5.6vw, 68px); line-height: 1; letter-spacing: -.015em; }
+    .hero h1 em { color: var(--orange); }
+    .lead { margin: 0; font-size: 19px; line-height: 1.6; color: var(--soft); max-width: 540px; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .link-more { color: var(--text); text-decoration: none; font-weight: 600; padding: 16px 8px; }
+    .join { margin-top: 10px; max-width: 540px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 10px 10px 10px 18px; }
+    .join label { flex: 1 1 150px; font-size: 14px; color: var(--soft); font-weight: 600; line-height: 1.35; }
+    .join label span { display: block; font-weight: 400; color: var(--quiet); font-size: 13px; }
+    .join input { flex: 1 1 150px; min-width: 0; font: 700 22px var(--sans); letter-spacing: .2em; text-align: center; padding: 12px; background: #fff; border: 0; border-radius: 10px; color: var(--bg); }
+    .join input::placeholder { color: #CFC5BE; }
+    .join button { background: var(--text); color: var(--bg); padding: 14px 22px; font-size: 15px; border-radius: 10px; }
+    .join button:disabled { opacity: .55; cursor: default; transform: none; filter: none; }
+    .join .err { flex-basis: 100%; margin: 0; color: #FF8A7A; font-weight: 700; font-size: 13px; }
+    .join .err:empty { display: none; }
+
+    .stage { flex: 1 1 600px; min-width: 0; position: relative; display: flex; gap: 22px; align-items: center; justify-content: center; padding: 40px 0; }
+    .glow, .ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; pointer-events: none; }
+    .glow { width: 760px; height: 760px; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(245,116,0,.42), rgba(245,116,0,0) 65%); animation: glow 6s ease-in-out infinite; }
+    .ring { width: 620px; height: 620px; border: 1.5px solid rgba(245,116,0,.7); animation: ring 5s linear infinite; }
+    .ring.r2 { animation-delay: 1.7s; } .ring.r3 { animation-delay: 3.4s; }
+    .phone { position: relative; flex: 0 0 176px; height: 330px; border-radius: 30px; background: #0A0908; border: 2px solid #3A322D; box-shadow: 0 30px 60px rgba(0,0,0,.6); padding: 12px; animation: float 5s ease-in-out infinite; }
+    .phone-in { height: 100%; border-radius: 22px; background: var(--panel); padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; }
+    .who { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; }
+    .who i { width: 26px; height: 26px; border-radius: 99px; background: var(--purple); display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700; }
+    .phone small { font-size: 11px; color: var(--quiet); }
+    .pads { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pads span { border-radius: 12px; }
+    .pads .tap { display: grid; place-items: center; animation: tap 3.5s ease-in-out infinite; }
+    .sent { font-size: 11px; color: #FFB27A; text-align: center; font-weight: 600; }
+    .board { position: relative; flex: 1 1 380px; min-width: 0; max-width: 440px; background: var(--cream); color: var(--ink); border-radius: 20px; padding: 22px; box-shadow: 0 30px 70px rgba(0,0,0,.55); display: flex; flex-direction: column; gap: 14px; }
+    .board-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #6B625D; font-weight: 600; }
+    .code { background: var(--ink); color: var(--cream); border-radius: 8px; padding: 5px 9px; letter-spacing: .14em; }
+    .timer { height: 6px; border-radius: 99px; background: #EADFD6; overflow: hidden; }
+    .timer i { display: block; height: 100%; background: var(--orange); border-radius: 99px; transform-origin: left; animation: clock 7s linear infinite; }
+    .board p.q { margin: 0; font: 400 23px/1.2 var(--serif); }
+    .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ans { border-radius: 12px; padding: 12px 14px; color: #fff; display: flex; flex-direction: column; gap: 8px; }
+    .ans div { display: flex; justify-content: space-between; gap: 6px; font-size: 14px; font-weight: 700; }
+    .ans .bar { height: 5px; border-radius: 99px; background: rgba(255,255,255,.28); overflow: hidden; }
+    .ans .bar i { display: block; height: 100%; background: currentColor; border-radius: 99px; transform-origin: left; animation: grow 7s cubic-bezier(.2,.7,.2,1) infinite; }
+    .a1 { background: var(--orange); color: var(--bg); } .a2 { background: var(--blue); } .a3 { background: var(--purple); } .a4 { background: var(--green); }
+    .board-foot { display: flex; justify-content: space-between; font-size: 12px; color: #6B625D; }
+    .live { color: var(--green); font-weight: 700; display: inline-flex; gap: 6px; align-items: center; }
+    .live::before { content: ""; width: 7px; height: 7px; border-radius: 99px; background: currentColor; animation: blink 1.4s ease-in-out infinite; }
+
+    /* Franja */
+    .band { background: var(--orange); color: var(--bg); overflow: hidden; padding: 18px 0; }
+    .band-track { display: flex; width: max-content; gap: 40px; font: 400 30px var(--serif); white-space: nowrap; animation: mq 30s linear infinite; }
+    .band-track span { display: inline-flex; align-items: center; gap: 40px; }
+
+    /* Secciones */
+    section.block { padding: 104px 0; }
+    .light { background: var(--cream); color: var(--ink); }
+    .head { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 44px; }
+    .head > div { display: flex; flex-direction: column; gap: 12px; max-width: 660px; }
+    .head p { margin: 0; max-width: 380px; font-size: 16px; line-height: 1.6; color: var(--quiet); }
+    .light .head p { color: #5A514B; }
+    .center { text-align: center; align-items: center; justify-content: center; }
+    .center > div { align-items: center; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: transform .3s, box-shadow .3s, border-color .3s; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(0,0,0,.28); }
+    .card > div, .step > div { display: flex; flex-direction: column; gap: 8px; }
+    .card h3 { font-size: 20px; }
+    .card p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+    .ico { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; }
+    .ico svg { width: 24px; height: 24px; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .c-o .ico { background: rgba(245,116,0,.16); } .c-o svg { stroke: #FF9A3D; } .c-o:hover { border-color: #FF9A3D; }
+    .c-b .ico { background: rgba(31,111,209,.2); } .c-b svg { stroke: #6FA8F5; } .c-b:hover { border-color: #6FA8F5; }
+    .c-p .ico { background: rgba(123,63,196,.22); } .c-p svg { stroke: #B48CF0; } .c-p:hover { border-color: #B48CF0; }
+    .c-g .ico { background: rgba(30,158,106,.2); } .c-g svg { stroke: #4FD39A; } .c-g:hover { border-color: #4FD39A; }
+
+    .step { background: #fff; border: 1px solid #EADFD6; border-radius: 20px; padding: 30px; display: flex; flex-direction: column; gap: 14px; transition: transform .3s, box-shadow .3s; }
+    .step:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(30,26,23,.1); }
+    .step b { font: 400 64px/1 var(--serif); color: var(--orange); }
+    .step h3 { font-size: 20px; }
+    .step p { margin: 0; font-size: 15px; line-height: 1.6; color: #5A514B; }
+
+    .uses { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+    .uses-l { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+    .uses-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .use { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px; transition: transform .3s; }
+    .use:hover { transform: translateY(-5px); }
+    .use h3 { font-size: 18px; } .use p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .cloud { flex: 1 1 440px; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+    .cloud-top { display: flex; justify-content: space-between; font-size: 13px; color: var(--quiet); }
+    .cloud-top .live { color: #3FC48D; }
+    .cloud p { margin: 0; font: 400 26px/1.2 var(--serif); }
+    .words { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; justify-content: center; padding: 22px 6px; min-height: 170px; }
+    .words span { display: inline-block; opacity: 0; }
+    .in .words span { animation: pop .7s both, float 3.6s ease-in-out infinite; }
+    .cloud .foot { border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; color: var(--quiet); }
+
+    .plans { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; align-items: stretch; }
+    .plan { position: relative; flex: 1 1 340px; max-width: 520px; background: #fff; border: 1px solid #E2D6CC; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px; transition: transform .3s; }
+    .plan:hover { transform: translateY(-5px); }
+    .plan.pro { border: 2px solid var(--orange); box-shadow: 0 24px 50px rgba(245,116,0,.16); }
+    .badge { position: absolute; top: -14px; right: 24px; background: var(--orange); color: var(--bg); font-size: 12px; font-weight: 800; border-radius: 999px; padding: 6px 12px; }
+    .tier { font-size: 12px; font-weight: 700; letter-spacing: .18em; }
+    .pro .tier { color: var(--orange-dk); }
+    .price { margin: 0; font-size: 48px; font-weight: 800; letter-spacing: -.02em; }
+    .price small { font-size: 15px; font-weight: 600; color: #6B625D; letter-spacing: 0; }
+    .plan .for { margin: 0; font-size: 15px; color: #5A514B; }
+    .plan ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+    .plan li { display: flex; gap: 10px; align-items: baseline; }
+    .plan li::before { content: "✓"; color: var(--green); font-weight: 800; width: 14px; flex: 0 0 14px; }
+    .plan li.no { color: #8A7F78; } .plan li.no::before { content: "—"; color: #B9ADA4; }
+    .plan .btn { margin-top: auto; }
+    .note { margin: 22px 0 0; text-align: center; font-size: 13px; color: #6B625D; }
+
+    .faq { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 4px 22px; }
+    .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 16px 0; font-size: 17px; font-weight: 600; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--orange); font-size: 26px; line-height: 1; transition: transform .25s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq p { margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+    .final { position: relative; overflow: hidden; border-radius: 26px; background: var(--orange); color: var(--bg); padding: 64px 56px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+    .final .ring { left: 92%; width: 520px; height: 520px; border-color: rgba(16,14,13,.35); }
+    .final > div { position: relative; }
+    .final h2 { font-size: clamp(32px, 4vw, 50px); }
+    .final p { margin: 10px 0 0; font-size: 17px; color: #3A2210; }
+    .final .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .final .btn-ghost { color: var(--bg); border-color: var(--bg); }
+
+    footer.site { border-top: 1px solid var(--line); }
+    footer.site .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; padding-top: 28px; padding-bottom: 28px; font-size: 13px; color: var(--quiet); }
+    footer.site nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    footer.site nav a { color: var(--quiet); }
+
+    /* Movimiento */
+    @keyframes up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+    @keyframes ring { 0% { transform: translate(-50%,-50%) scale(.3); opacity: .9; } 100% { transform: translate(-50%,-50%) scale(1.4); opacity: 0; } }
+    @keyframes glow { 50% { opacity: .6; transform: translate(-50%,-50%) scale(1.12); } }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+    @keyframes pop { 0% { opacity: 0; transform: scale(.3); } 70% { transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes mq { to { transform: translateX(-50%); } }
+    @keyframes grow { 0% { transform: scaleX(0); } 45%, 88% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
+    @keyframes clock { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+    @keyframes tap { 0%, 60%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,.5); } 70% { transform: scale(.94); } 85% { box-shadow: 0 0 0 12px rgba(255,255,255,0); } }
+    @keyframes blink { 50% { opacity: .25; } }
+    .up { animation: up .9s cubic-bezier(.2,.7,.2,1) both; }
+    .d1 { animation-delay: .1s; } .d2 { animation-delay: .22s; } .d3 { animation-delay: .34s; } .d4 { animation-delay: .48s; }
+    .js .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+    .js .rv.in { opacity: 1; transform: none; }
+
+    /* Celular */
+    @media (max-width: 920px) {
+      .nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 20px 18px; display: none; }
+      .nav.open { display: flex; }
+      .nav a { padding: 14px 0; font-size: 16px; border-bottom: 1px solid var(--line); }
+      .nav .btn { margin-top: 14px; padding: 15px; font-size: 15px; border-bottom: 0; }
+      .menu-btn { display: inline-flex; }
+      .grid3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 18px; }
+      .hero .wrap { padding-top: 18px; padding-bottom: 56px; gap: 28px; }
+      .lead { font-size: 16px; }
+      .ctas .btn { width: 100%; }
+      .link-more { display: none; }
+      .join { order: -1; margin-top: 0; background: var(--cream); border: 0; padding: 16px; flex-direction: column; align-items: stretch; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+      .join label, .join input, .join button { flex: none; }
+      .join label { color: var(--ink); }
+      .join label span { color: #6B625D; }
+      .join input { border: 1.5px solid #E2D6CC; }
+      .join button { background: var(--bg); color: var(--text); padding: 15px; }
+      .hero-copy { gap: 16px; }
+      .stage { flex-basis: 100%; padding: 10px 0 0; }
+      .phone { display: none; }
+      .board { padding: 16px; gap: 11px; }
+      .board p.q { font-size: 20px; }
+      .ans { padding: 10px; } .ans div { font-size: 12px; }
+      .glow { width: 520px; height: 520px; } .ring { width: 440px; height: 440px; }
+      .band { padding: 14px 0; } .band-track { font-size: 22px; gap: 28px; } .band-track span { gap: 28px; }
+      section.block { padding: 60px 0; }
+      .head { margin-bottom: 26px; }
+      .card { padding: 20px; flex-direction: row; align-items: flex-start; gap: 14px; }
+      .card .ico { flex: 0 0 44px; width: 44px; height: 44px; }
+      .card h3 { font-size: 17px; margin-bottom: 4px; } .card p { font-size: 14px; }
+      .step { padding: 20px; flex-direction: row; gap: 16px; } .step b { font-size: 46px; } .step h3 { font-size: 17px; margin-bottom: 4px; } .step p { font-size: 14px; }
+      .uses-grid { grid-template-columns: 1fr; }
+      .plans .pro { order: -1; }
+      .plan { padding: 22px; } .price { font-size: 40px; } .plan ul { font-size: 14px; }
+      .final { padding: 30px 22px; flex-direction: column; align-items: stretch; }
+      .final > div { flex: none !important; }
+      .final .btns { flex-direction: column; } .final .btn { width: 100%; }
+      footer.site .wrap { flex-direction: column; align-items: center; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .rv, .words span { opacity: 1 !important; transform: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
 </head>
 <body>
-  <div class="center">
-    <img src="/img/logo_dojo_blanco.png" alt="Dojo Evolve" style="width:110px">
-    <div>
-      <div class="eyebrow">Dojo Evolve</div>
-      <div class="title-xl">Trivia <span>en Vivo</span></div>
+  <header class="top" id="top">
+    <div class="wrap">
+      <a class="brand" href="#inicio" aria-label="Incognito, inicio">
+        <img src="/img/dojo_mark_blanco.png" alt="" width="40" height="41">
+        <span><b>Incognito</b><small>DOJO EVOLVE</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#actividades">Actividades</a>
+        <a href="#como">Cómo funciona</a>
+        <a href="#planes">Planes</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="login" href="/login?next=%2Fhost">Iniciar sesión</a>
+        <a class="btn btn-primary" href="/login?modo=registro&amp;next=%2Fhost">Crear cuenta gratis</a>
+      </nav>
     </div>
-    <p class="light-muted" style="margin:0">Escribe el código que aparece en la pantalla principal</p>
-    <form class="card" id="f" style="width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px">
-      <input id="pin" inputmode="numeric" maxlength="7" placeholder="123 456" aria-label="Código de la partida" style="text-align:center;font-size:28px;font-weight:800;letter-spacing:6px" required>
-      <button class="big" type="submit">Entrar</button>
-    </form>
-    <div class="card" style="width:100%;max-width:560px;text-align:left;margin-top:10px">
-      <div class="eyebrow">¿Vas a dirigir el juego?</div>
-      <h2 style="color:var(--navy);margin:6px 0 4px">Crea trivias para tu equipo, clase o evento</h2>
-      <p class="muted" style="margin:0 0 14px">Los jugadores entran gratis con el código o el QR. Tú eliges el plan:</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;color:var(--navy);font-size:14px">
-        <div style="border:1px solid var(--line);border-radius:12px;padding:14px"><b>Básico · $0</b><br><span class="muted">3 trivias, 10 preguntas, 15 jugadores</span></div>
-        <div style="border:2px solid var(--orange);border-radius:12px;padding:14px"><b>Pro · $<span id="price">100</span> MXN/mes</b><br><span class="muted">Excel, imágenes, 150 jugadores, historial y plantillas Pro</span></div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div class="hero-copy">
+          <span class="pill up"><span class="dot"></span>TRIVIAS Y ACTIVIDADES EN VIVO</span>
+          <h1 class="up d1">Haz que todo el salón <em>participe.</em></h1>
+          <p class="lead up d2">Trivias, nubes de palabras y votaciones en vivo para tus clases, talleres y ceremonias Agile. Tu grupo responde desde el celular; tú ves los resultados al instante.</p>
+          <div class="ctas up d3">
+            <a class="btn btn-primary" href="/login?modo=registro&amp;next=%2Fhost">Crear mi primera trivia</a>
+            <a class="link-more" href="#como">Ver cómo funciona →</a>
+          </div>
+          <form class="join up d4" id="f" autocomplete="off" novalidate>
+            <label for="pin">¿Vas a jugar?<span>Escribe el código de la pantalla</span></label>
+            <input id="pin" inputmode="numeric" maxlength="7" placeholder="123 456" aria-describedby="err">
+            <button class="btn" type="submit" id="go" disabled>Entrar</button>
+            <p class="err" id="err" role="alert"></p>
+          </form>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+          <span class="glow"></span><span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span>
+          <div class="phone">
+            <div class="phone-in">
+              <div class="who"><i>A</i>Ana · 2,450 pts</div>
+              <small>Elige tu respuesta</small>
+              <div class="pads">
+                <span style="background: var(--orange)"></span>
+                <span class="tap" style="background: var(--blue)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+                <span style="background: var(--purple)"></span>
+                <span style="background: var(--green)"></span>
+              </div>
+              <div class="sent">¡Respuesta enviada!</div>
+            </div>
+          </div>
+          <div class="board up d2">
+            <div class="board-top"><span>Pregunta 3 de 10 · Scrum Master</span><span class="code">482 913</span></div>
+            <div class="timer"><i></i></div>
+            <p class="q">¿Quién es responsable de maximizar el valor del producto?</p>
+            <div class="answers">
+              <div class="ans a1"><div><span>Product Owner</span><span>14</span></div><div class="bar"><i style="width: 78%"></i></div></div>
+              <div class="ans a2"><div><span>Scrum Master</span><span>3</span></div><div class="bar"><i style="width: 17%; animation-delay: .15s"></i></div></div>
+              <div class="ans a3"><div><span>Developers</span><span>1</span></div><div class="bar"><i style="width: 6%; animation-delay: .3s"></i></div></div>
+              <div class="ans a4"><div><span>Stakeholders</span><span>0</span></div><div class="bar"><i style="width: 2%; animation-delay: .45s"></i></div></div>
+            </div>
+            <div class="board-foot"><span>18 de 23 respondieron</span><span class="live">En vivo</span></div>
+          </div>
+        </div>
       </div>
-      <div class="row" style="margin-top:16px">
-        <a class="btn" href="/login?modo=registro">Crear cuenta gratis</a>
-        <a href="/login" style="color:var(--orange);font-weight:700">Ya tengo cuenta →</a>
-      </div>
+    </section>
+
+    <div class="band" aria-label="Usos: rompehielos, retrospectivas, priorizar el backlog, repaso de certificación, kickoffs y clases en vivo">
+      <div class="band-track" id="band" aria-hidden="true"></div>
     </div>
-  </div>
+
+    <section class="block" id="actividades">
+      <div class="wrap">
+        <div class="head rv">
+          <div><span class="eyebrow">Actividades</span><h2>Una sesión, muchas formas de escuchar al grupo.</h2></div>
+          <p>Combina trivias y actividades en el orden que quieras y lánzalas con un clic desde tu pantalla.</p>
+        </div>
+        <div class="grid3">
+          <article class="card c-o rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></div><div><h3>Trivia en vivo</h3><p>Preguntas con tiempo, puntos y ranking hasta conocer al ganador. Ideal para repasar antes de un examen.</p></div></article>
+          <article class="card c-b rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></div><div><h3>Nube de palabras</h3><p>Todos responden con palabras cortas y la nube crece en la pantalla mientras llegan.</p></div></article>
+          <article class="card c-p rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></div><div><h3>Votación y ranking</h3><p>Voten una opción u ordenen prioridades, y vean el resultado del grupo al instante.</p></div></article>
+          <article class="card c-g rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9zM14 3.3A9 9 0 0 1 20.7 10H14z"/></svg></div><div><h3>100 puntos</h3><p>Cada quien reparte 100 puntos entre las opciones. Perfecto para priorizar el backlog.</p></div></article>
+          <article class="card c-o rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></div><div><h3>Respuestas abiertas</h3><p>Ideas y opiniones en texto libre, sin nombre. Tú decides qué se proyecta.</p></div></article>
+          <article class="card c-b rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z"/></svg></div><div><h3>Preguntas anónimas</h3><p>El grupo pregunta sin dar su nombre; tú apruebas cuáles se proyectan y las marcas como respondidas.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block light" id="como">
+      <div class="wrap">
+        <div class="head rv"><div><span class="eyebrow">Cómo funciona</span><h2>De cero a tu primera trivia en minutos.</h2></div></div>
+        <div class="grid3">
+          <div class="step rv"><b>1</b><div><h3>Crea tu cuenta</h3><p>Gratis, con tu correo.<span class="trial-s"> Al registrarte tienes <span class="js-trial">14 días</span> de Pro para probarlo todo.</span></p></div></div>
+          <div class="step rv"><b>2</b><div><h3>Arma tu trivia</h3><p>Empieza con una plantilla o escribe tus preguntas. En Pro, impórtalas desde Excel.</p></div></div>
+          <div class="step rv"><b>3</b><div><h3>Proyecta y juega</h3><p>Tu grupo entra con el código o el QR, sin crear cuenta, y tú ves las respuestas en vivo.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap uses">
+        <div class="uses-l">
+          <div class="head rv" style="margin-bottom: 0"><div><span class="eyebrow">Para qué sirve</span><h2>Hecho para facilitadores e instructores.</h2></div></div>
+          <div class="uses-grid">
+            <div class="use rv" style="border-top: 4px solid var(--orange)"><h3>Rompehielos</h3><p>Una trivia o una nube de palabras para arrancar con energía en los primeros cinco minutos.</p></div>
+            <div class="use rv" style="border-top: 4px solid var(--blue)"><h3>Priorizar el backlog</h3><p>Votación o 100 puntos para decidir qué va primero, sin que gane quien habla más fuerte.</p></div>
+            <div class="use rv" style="border-top: 4px solid var(--purple)"><h3>Retrospectivas</h3><p>Respuestas anónimas para hablar de lo que salió mal sin señalar a nadie.</p></div>
+            <div class="use rv" style="border-top: 4px solid #1E9E6A"><h3>Repaso de certificación</h3><p>Trivias y dudas anónimas antes del examen de Scrum, Kanban o IA.</p></div>
+          </div>
+        </div>
+        <div class="cloud rv" aria-hidden="true">
+          <div class="cloud-top"><span>Nube de palabras · Retro del sprint 14</span><span class="live">En vivo</span></div>
+          <p>¿Qué palabra describe este sprint?</p>
+          <div class="words" id="words"></div>
+          <div class="foot">23 participantes respondiendo</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block light" id="planes">
+      <div class="wrap">
+        <div class="head center rv"><div><span class="eyebrow">Planes</span><h2>Empieza gratis, crece con Pro.</h2><p style="max-width: none">Todas las cuentas nuevas tienen <span class="js-trial">14 días</span> de Pro para probar.</p></div></div>
+        <div class="plans">
+          <div class="plan rv">
+            <div><div class="tier">BÁSICO</div><p class="price">$0 <small>para siempre</small></p><p class="for">Para probar y para grupos pequeños.</p></div>
+            <ul>
+              <li><span>Trivias guardadas: <b>Hasta 3</b></span></li>
+              <li><span>Preguntas por trivia: <b>Hasta 10</b></span></li>
+              <li><span>Jugadores por partida: <b>Hasta 15</b></span></li>
+              <li><span>Plantillas prehechas: <b>Plantillas básicas</b></span></li>
+              <li class="no">Importar desde Excel / CSV</li>
+              <li class="no">Imágenes en las preguntas</li>
+              <li class="no">Tiempo distinto por pregunta</li>
+              <li><span>Historial de partidas: <b>Últimas 5 partidas</b></span></li>
+              <li class="no">Descargar resultados en Excel</li>
+              <li class="no">Sin la marca “Hecho con Incognito” en pantalla</li>
+            </ul>
+            <a class="btn btn-ghost" href="/login?modo=registro&amp;next=%2Fhost">Crear cuenta gratis</a>
+          </div>
+          <div class="plan pro rv">
+            <span class="badge">Recomendado</span>
+            <div><div class="tier">PRO</div><p class="price"><span id="proPrice">$100</span> <small id="proCur">MXN al mes</small></p><p class="for">Para facilitadores, capacitaciones y eventos.</p></div>
+            <ul>
+              <li><span>Trivias guardadas: <b>Ilimitadas*</b></span></li>
+              <li><span>Preguntas por trivia: <b>Hasta 100</b></span></li>
+              <li><span>Jugadores por partida: <b>Hasta 150</b></span></li>
+              <li><span>Plantillas prehechas: <b>Todas, incluidas las Pro</b></span></li>
+              <li>Importar desde Excel / CSV</li>
+              <li>Imágenes en las preguntas</li>
+              <li>Tiempo distinto por pregunta</li>
+              <li><span>Historial de partidas: <b>Completo, con análisis por pregunta</b></span></li>
+              <li>Descargar resultados en Excel</li>
+              <li>Sin la marca “Hecho con Incognito” en pantalla</li>
+            </ul>
+            <a class="btn btn-primary" href="/login?modo=registro&amp;next=%2Fhost">Empezar con Pro</a>
+          </div>
+        </div>
+        <p class="note">* Hasta 200 trivias guardadas por cuenta. Los precios incluyen impuestos.</p>
+      </div>
+    </section>
+
+    <section class="block" id="preguntas">
+      <div class="wrap">
+        <div class="head center rv"><div><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que suelen preguntarnos.</h2></div></div>
+        <div class="faq">
+          <details class="rv"><summary>¿Mis participantes necesitan crear una cuenta?</summary><p>No. Entran con el código de 6 dígitos o escaneando el QR, eligen su nombre y avatar, y juegan desde el navegador del celular.</p></details>
+          <details class="rv"><summary>¿Cuántas personas pueden jugar a la vez?</summary><p>Hasta 15 jugadores por partida en el plan Básico y hasta 150 en Pro.</p></details>
+          <details class="rv"><summary>¿Funciona en clases presenciales y en videollamada?</summary><p>Sí. Proyectas tu pantalla en el salón o la compartes en Zoom, Teams o Meet, y cada participante responde desde su celular.</p></details>
+          <details class="rv"><summary>¿Puedo usar las preguntas que ya tengo en Excel?</summary><p>Sí. Con Pro descargas la plantilla, la llenas con tus preguntas y la subes en formato Excel o CSV.</p></details>
+          <details class="rv"><summary>Tomé el curso Claude Aplicado, ¿cómo activo mis 6 meses de Pro?</summary><p>Crea tu cuenta con el mismo correo que usas en el campus de Dojo Evolve y escríbenos a <a href="mailto:soporte@dojoevolve.com">soporte@dojoevolve.com</a> para activarlos.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-bottom: 96px">
+      <div class="final">
+        <span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true" style="animation-delay: 2.5s"></span>
+        <div style="flex: 1 1 460px; min-width: 0">
+          <h2>Tu próxima clase puede empezar con una pregunta.</h2>
+          <p>Crea tu cuenta gratis y arma tu primera trivia hoy.</p>
+        </div>
+        <div class="btns">
+          <a class="btn btn-dark" href="/login?modo=registro&amp;next=%2Fhost">Crear cuenta gratis</a>
+          <a class="btn btn-ghost" href="/login?next=%2Fhost">Iniciar sesión</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>Incognito es una aplicación de <a href="https://dojoevolve.com" target="_blank" rel="noopener">Dojo Evolve</a></span>
+      <nav aria-label="Pie de página"><a href="https://ratio.dojoevolve.com" target="_blank" rel="noopener">Ratio</a><a href="https://dojoevolve.com/recursos" target="_blank" rel="noopener">Recursos</a><a href="mailto:soporte@dojoevolve.com">Soporte</a></nav>
+    </div>
+  </footer>
+
   <script>
-    fetch('/api/public/plans').then(r => r.json()).then(p => { document.getElementById('price').textContent = p.price; }).catch(() => {});
+    document.documentElement.classList.add('js');
+
+    // Unirse a una partida: mismo comportamiento que antes (?pin= o ?codigo= en la liga)
+    const pinEl = document.getElementById('pin'), go = document.getElementById('go'), err = document.getElementById('err');
+    const digits = v => String(v || '').replace(/\D/g, '').slice(0, 6);
+    function sync() {
+      const d = digits(pinEl.value);
+      const shown = d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d;
+      if (pinEl.value !== shown) pinEl.value = shown;
+      go.disabled = d.length !== 6;
+      err.textContent = '';
+    }
+    pinEl.addEventListener('input', sync);
+    const qp = new URLSearchParams(location.search);
+    const pre = digits(qp.get('pin') || qp.get('codigo'));
+    if (pre) { pinEl.value = pre; sync(); pinEl.focus(); }
     document.getElementById('f').addEventListener('submit', e => {
       e.preventDefault();
-      const pin = document.getElementById('pin').value.replace(/\D/g, '');
-      if (pin.length === 6) location.href = '/play/' + pin;
+      const d = digits(pinEl.value);
+      if (d.length !== 6) { err.textContent = 'El código tiene 6 dígitos.'; pinEl.focus(); return; }
+      location.href = '/play/' + d;
     });
+
+    // Menú en celular
+    const nav = document.getElementById('nav'), menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    });
+    nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
+
+    // Borde del encabezado al bajar
+    const topBar = document.getElementById('top');
+    addEventListener('scroll', () => topBar.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+    // Franja de usos (duplicada para el movimiento continuo)
+    const usos = ['Rompehielos', 'Retrospectivas', 'Priorizar el backlog', 'Repaso de certificación', 'Kickoffs', 'Clases en vivo'];
+    const star = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>';
+    document.getElementById('band').innerHTML = usos.concat(usos).map(u => `<span>${u}${star}</span>`).join('');
+
+    // Nube de palabras
+    const nube = [['aprendizaje', 46, 700, '#F57400'], ['retos', 22, 500, '#6FA8F5'], ['colaboración', 32, 700, '#F7F2EE'], ['bloqueos', 18, 500, '#B48CF0'], ['enfoque', 28, 600, '#4FD39A'], ['prisa', 17, 500, '#BFB3AB'], ['entrega', 24, 600, '#FF9A3D'], ['equipo', 30, 600, '#6FA8F5'], ['calma', 18, 500, '#B48CF0']];
+    const small = matchMedia('(max-width: 640px)').matches;
+    document.getElementById('words').innerHTML = nube.map(([w, s, p, c], i) =>
+      `<span style="font-size:${Math.round(s * (small ? .72 : 1))}px;font-weight:${p};color:${c};animation-delay:${(.3 + i * .22).toFixed(2)}s,${(1 + i * .37).toFixed(2)}s">${w}</span>`).join('');
+
+    // Aparecer al bajar
+    const els = document.querySelectorAll('.rv');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(el => io.observe(el));
+    } else els.forEach(el => el.classList.add('in'));
+
+    // Precio y días de prueba vigentes (los edita el administrador)
+    fetch('/api/public/plans').then(r => r.ok ? r.json() : null).then(d => {
+      if (!d) return;
+      if (d.price) document.getElementById('proPrice').textContent = '$' + Number(d.price).toLocaleString('es-MX');
+      if (d.currency) document.getElementById('proCur').textContent = d.currency + ' al mes';
+      const days = Number(d.trialDays);
+      document.querySelectorAll('.js-trial').forEach(el => {
+        if (days > 0) el.textContent = days + (days === 1 ? ' día' : ' días');
+        else el.closest('.trial-s, p').style.display = 'none';
+      });
+    }).catch(() => {});
   </script>
 </body>
 </html>
