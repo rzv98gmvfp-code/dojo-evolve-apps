@@ -1,0 +1,101 @@
+{
+  "voz": {
+    "id": "a1fJgRWxIWNpCc2gKS7Y",
+    "nombre": "Deivid (mexicano)"
+  },
+  "videos": [
+    {
+      "id": "RatioLanzamiento",
+      "titulo": "Lanzamiento",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "voz": "¿Tu equipo pierde de vista lo importante?",
+          "texto": "¿Tu equipo pierde de vista lo importante?"
+        },
+        {
+          "tipo": "tablero",
+          "voz": "Con Ratio, de Dojo Evolve, todo tu trabajo vive en un tablero Kanban.",
+          "texto": "Todo tu trabajo en un tablero Kanban"
+        },
+        {
+          "tipo": "mover",
+          "voz": "Mueve cada tarea de Por hacer a Hecho, y mira el avance de un vistazo.",
+          "texto": "De «Por hacer» a «Hecho»"
+        },
+        {
+          "tipo": "lema",
+          "voz": "Planea, asigna y termina lo importante.",
+          "texto": "Planea, asigna y termina lo importante."
+        },
+        {
+          "tipo": "cta",
+          "voz": "Pruébalo hoy, sin registro, en ratio punto dojoevolve punto com.",
+          "texto": "Pruébalo hoy, sin registro"
+        }
+      ]
+    },
+    {
+      "id": "RatioFunciones",
+      "titulo": "Funciones",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "voz": "Así de fácil se organiza tu equipo con Ratio.",
+          "texto": "Así se organiza tu equipo con Ratio"
+        },
+        {
+          "tipo": "plantillas",
+          "voz": "Empieza con una plantilla: Kanban, Scrum, Proyecto o Mi semana.",
+          "texto": "Empieza con una plantilla"
+        },
+        {
+          "tipo": "tarea",
+          "voz": "Cada tarea lleva fechas, prioridad y subtareas con su avance.",
+          "texto": "Fechas, prioridad y subtareas"
+        },
+        {
+          "tipo": "equipo",
+          "voz": "Invita a tu equipo, asigna responsables, y cada quien ve sus pendientes en Mis tareas.",
+          "texto": "Cada quien ve sus pendientes"
+        },
+        {
+          "tipo": "cta",
+          "voz": "Crea tu cuenta en ratio punto dojoevolve punto com.",
+          "texto": "Crea tu cuenta hoy"
+        }
+      ]
+    },
+    {
+      "id": "RatioCrece",
+      "titulo": "Crece con tu equipo",
+      "escenas": [
+        {
+          "tipo": "gancho",
+          "voz": "¿Tu equipo ya creció? Ratio crece contigo.",
+          "texto": "¿Tu equipo ya creció?"
+        },
+        {
+          "tipo": "basico",
+          "voz": "Empieza con lo esencial: tableros, tareas, subtareas y responsables.",
+          "texto": "Empieza con lo esencial"
+        },
+        {
+          "tipo": "pro",
+          "voz": "Cuando lo necesites, Ratio Pro te da cincuenta tableros, calendario, gráficas de avance y tableros de dirección.",
+          "texto": "Pro: todo para tu equipo"
+        },
+        {
+          "tipo": "objetivos",
+          "voz": "Y conecta el trabajo de cada equipo con los objetivos de la dirección.",
+          "texto": "Cada tablero, ligado a un objetivo"
+        },
+        {
+          "tipo": "cta",
+          "voz": "Empieza hoy en ratio punto dojoevolve punto com.",
+          "texto": "Empieza hoy"
+        }
+      ]
+    }
+  ]
+}
