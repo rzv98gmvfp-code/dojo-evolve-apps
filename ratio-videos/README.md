@@ -9,6 +9,8 @@ Colores, tipografía (Inter y DM Serif Display) y logo tomados de ratio.dojoevol
 | `RatioFunciones` | ~22 s | Plantillas, tareas con fechas/prioridad/subtareas, equipo y «Mis tareas» |
 | `RatioCrece` | ~23 s | Básico → Pro (50 tableros, calendario, gráficas) y tableros ligados a objetivos |
 
+Todo el contenido queda dentro de la zona segura de Reels, TikTok y Shorts (x 80-880, y 250-1420); para revisarla, exporta con `--props='{"id":"RatioLanzamiento","guia":true}'`.
+
 Narración en español de México con ElevenLabs (voz «Deivid») y subtítulos que se encienden al ritmo de la voz, para quien ve sin sonido.
 
 ## Cambiar textos o narración

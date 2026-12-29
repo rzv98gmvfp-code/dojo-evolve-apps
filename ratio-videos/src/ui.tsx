@@ -1,6 +1,6 @@
 import React from 'react';
 import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { C, SANS, SERIF } from './marca';
+import { C, SAFE, SANS, SERIF, SUB_TOP } from './marca';
 
 export const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const suave = Easing.bezier(0.16, 1, 0.3, 1);
@@ -50,7 +50,7 @@ export const Marca: React.FC = () => (
 );
 
 /** Titular de la escena, con entrada palabra por palabra. Las palabras entre *asteriscos* van en naranja cursiva. */
-export const Titular: React.FC<{ texto: string; size?: number; top?: number; centro?: boolean }> = ({ texto, size = 88, top = 250, centro }) => {
+export const Titular: React.FC<{ texto: string; size?: number; top?: number; centro?: boolean }> = ({ texto, size = 100, top = 250, centro }) => {
   const { pop } = useT();
   const palabras = texto.split(' ');
   return (
@@ -82,12 +82,12 @@ export const Subtitulo: React.FC<{ texto: string; dur: number }> = ({ texto, dur
   let acum = 0;
   return (
     <div style={{
-      position: 'absolute', left: 90, right: 90, top: 1430, display: 'flex', justifyContent: 'center',
+      position: 'absolute', left: SAFE.x, width: SAFE.w, top: SUB_TOP, height: SAFE.y + SAFE.h - SUB_TOP, display: 'flex', justifyContent: 'center', alignItems: 'flex-start',
       opacity: ease(0, 0.25),
     }}>
       <div style={{
-        background: 'rgba(11,22,40,.78)', border: `2px solid ${C.navy3}`, borderRadius: 26, padding: '22px 34px',
-        fontSize: 40, lineHeight: 1.3, fontWeight: 600, textAlign: 'center', maxWidth: 900,
+        background: 'rgba(11,22,40,.78)', border: `2px solid ${C.navy3}`, borderRadius: 24, padding: '16px 26px',
+        fontSize: texto.length > 78 ? 32 : 36, lineHeight: 1.25, fontWeight: 600, textAlign: 'center', maxWidth: SAFE.w,
       }}>
         {palabras.map((p, i) => {
           const ini = (acum / total) * dur * 0.97;
@@ -128,3 +128,16 @@ export const Check: React.FC<{ size?: number; color?: string; on?: number }> = (
       strokeDasharray="16" strokeDashoffset={16 * (1 - on)} />
   </svg>
 );
+
+/** Guía para revisar: marca en rojo las zonas que tapan las apps. */
+export const GuiaZonaSegura: React.FC = () => {
+  const r = 'rgba(215,38,61,.35)';
+  return (
+    <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: SAFE.y, background: r }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: SAFE.y + SAFE.h, bottom: 0, background: r }} />
+      <div style={{ position: 'absolute', left: SAFE.x + SAFE.w, right: 0, top: SAFE.y, height: SAFE.h, background: r }} />
+      <div style={{ position: 'absolute', left: 0, width: SAFE.x, top: SAFE.y, height: SAFE.h, background: r }} />
+    </div>
+  );
+};

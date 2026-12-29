@@ -31,6 +31,14 @@ export const FPS = 30;
 export const TRANS = 10; // cuadros de transición entre escenas
 export const PAD = 0.55; // segundos de aire después de cada frase
 
+// Zona segura común de Reels, TikTok y YouTube Shorts (1080x1920):
+// arriba la barra de la app, abajo la descripción y botones, a la derecha likes/comentarios/compartir.
+export const SAFE = { x: 80, y: 250, w: 800, h: 1170 }; // x 80-880, y 250-1420
+export const SUB_TOP = 1272; // los subtítulos ocupan y 1272-1420
+const ORIG = { x: 60, y: 104, w: 960, h: 1296 }; // área que usan las escenas en su diseño original
+const sc = Math.min(SAFE.w / ORIG.w, (SUB_TOP - 12 - SAFE.y) / ORIG.h);
+export const ESCENA = { sc, tx: SAFE.x + (SAFE.w - ORIG.w * sc) / 2 - ORIG.x * sc, ty: SAFE.y - ORIG.y * sc };
+
 let cargadas = false;
 export const cargarFuentes = () => {
   if (cargadas) return;
