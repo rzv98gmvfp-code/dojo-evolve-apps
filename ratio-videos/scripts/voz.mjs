@@ -11,7 +11,7 @@ const todo = process.argv.includes('--todo');
 mkdirSync('public/audio', { recursive: true });
 
 const duraciones = {};
-for (const v of guiones.videos) {
+for (const v of [...guiones.videos, ...(guiones.anuncios || [])]) {
   duraciones[v.id] = [];
   for (const [i, e] of v.escenas.entries()) {
     const archivo = `public/audio/${v.id}-${i}.mp3`;

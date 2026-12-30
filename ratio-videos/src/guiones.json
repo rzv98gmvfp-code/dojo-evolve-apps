@@ -97,5 +97,44 @@
         }
       ]
     }
+  ],
+  "anuncios": [
+    {
+      "id": "RatioDojo",
+      "escenas": [
+        {
+          "id": "gancho",
+          "voz": "Tu equipo trabaja mucho… ¿pero en qué?"
+        },
+        {
+          "id": "dolor",
+          "voz": "Tareas en WhatsApp, en el correo, en un Excel, en la libreta… Cinco lugares, cero claridad."
+        },
+        {
+          "id": "giro",
+          "voz": "Ponlo todo en un solo lugar."
+        },
+        {
+          "id": "producto",
+          "voz": "Así se ve con Ratio: mueves cada tarea y todo tu equipo ve el avance."
+        },
+        {
+          "id": "b1",
+          "voz": "Cada quien sabe qué sigue."
+        },
+        {
+          "id": "b2",
+          "voz": "El avance, a la vista."
+        },
+        {
+          "id": "b3",
+          "voz": "Y lo importante, terminado."
+        },
+        {
+          "id": "cierre",
+          "voz": "Pruébalo hoy, sin registro, en ratio punto dojoevolve punto com."
+        }
+      ]
+    }
   ]
 }

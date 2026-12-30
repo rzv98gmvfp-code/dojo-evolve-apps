@@ -4,8 +4,10 @@
 // Títulos Poppins ExtraBold en mayúsculas; cuerpo Montserrat. Logo: solo el torii.
 // Todo el contenido vive en la zona segura (x 80-880, y 250-1420).
 import React from 'react';
-import { AbsoluteFill, Img, Series, interpolate, random, staticFile } from 'remotion';
+import { AbsoluteFill, Img, Sequence, Series, interpolate, random, staticFile } from 'remotion';
 import { loadFont } from '@remotion/fonts';
+import { Audio } from '@remotion/media';
+import DUR from '../duraciones.json';
 import { SAFE } from '../marca';
 import { Avatar, Check, clamp, useT } from '../ui';
 
@@ -28,16 +30,19 @@ const fuentes = () => {
 };
 fuentes();
 
-export const ESCENAS_DOJO = [
+// Duración mínima de diseño; si la voz es más larga, la escena se alarga para que respire.
+const BASE = [
   { id: 'gancho', s: 2.6 },
   { id: 'dolor', s: 3.8 },
-  { id: 'giro', s: 2.8 },
+  { id: 'giro', s: 2.4 },
   { id: 'producto', s: 4.0 },
-  { id: 'b1', s: 2.1 },
-  { id: 'b2', s: 2.1 },
-  { id: 'b3', s: 2.1 },
+  { id: 'b1', s: 2.0 },
+  { id: 'b2', s: 2.0 },
+  { id: 'b3', s: 2.0 },
   { id: 'cierre', s: 4.0 },
 ];
+const VOZ: number[] = (DUR as Record<string, number[]>).RatioDojo;
+export const ESCENAS_DOJO = BASE.map((e, i) => ({ ...e, s: Math.max(e.s, VOZ[i] + 0.45) + (i === BASE.length - 1 ? 1.2 : 0) }));
 
 const Caja: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <div style={{ position: 'absolute', left: SAFE.x, top: SAFE.y, width: SAFE.w, height: SAFE.h, ...style }}>{children}</div>
@@ -117,7 +122,7 @@ const Dolor: React.FC = () => {
       <Caja>
         <div style={{ position: 'absolute', top: 40, fontFamily: TXT, fontWeight: 700, fontSize: 34, letterSpacing: 4, color: D.medio, opacity: ease(0, 0.3) }}>LAS TAREAS VIVEN EN…</div>
         {LUGARES.map((l, i) => {
-          const k = pop(0.2 + i * 0.3, 12);
+          const k = pop(0.3 + i * 0.72, 12);
           const rot = (random(`r${i}`) - 0.5) * 6;
           return (
             <div key={i} style={{
@@ -133,8 +138,8 @@ const Dolor: React.FC = () => {
             </div>
           );
         })}
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 860, opacity: ease(2.0, 2.3) }}>
-          <Titular size={104} top={0} delay={2.0} color="#fff" lineas={[{ t: '5 lugares.' }, { t: '0 claridad.', c: D.naranja }]} />
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 860, opacity: ease(4.1, 4.4) }}>
+          <Titular size={104} top={0} delay={4.1} color="#fff" lineas={[{ t: '5 lugares.' }, { t: '0 claridad.', c: D.naranja }]} />
         </div>
       </Caja>
     </AbsoluteFill>
@@ -333,9 +338,14 @@ export const duracionDojo = () => ESCENAS_DOJO.reduce((a, e) => a + Math.round(e
 export const RatioDojo: React.FC = () => (
   <AbsoluteFill style={{ fontFamily: TXT, background: D.carbon }}>
     <Series>
-      {ESCENAS_DOJO.map((e) => {
+      {ESCENAS_DOJO.map((e, i) => {
         const Comp = COMP[e.id];
-        return <Series.Sequence key={e.id} durationInFrames={Math.round(e.s * 30)}><Comp /></Series.Sequence>;
+        return (
+          <Series.Sequence key={e.id} durationInFrames={Math.round(e.s * 30)}>
+            <Comp />
+            <Sequence from={i === 0 ? 0 : 3}><Audio src={staticFile(`audio/RatioDojo-${i}.mp3`)} /></Sequence>
+          </Series.Sequence>
+        );
       })}
     </Series>
   </AbsoluteFill>
