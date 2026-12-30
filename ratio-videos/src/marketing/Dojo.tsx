@@ -44,9 +44,16 @@ const Caja: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }>
 );
 
 /** Torii de Dojo + "RATIO", arriba a la izquierda de la zona segura */
-const Firma: React.FC<{ oscuro?: boolean }> = ({ oscuro }) => (
+const Firma: React.FC<{ oscuro?: boolean; chapa?: boolean }> = ({ oscuro, chapa }) => (
   <div style={{ position: 'absolute', left: SAFE.x, top: SAFE.y, display: 'flex', alignItems: 'center', gap: 14 }}>
-    <Img src={staticFile(oscuro ? 'img/torii-blanco.png' : 'img/torii-color.png')} style={{ width: 64, height: 64 }} />
+    {chapa ? (
+      // Sobre naranja el logo se pierde: va en una chapa blanca
+      <div style={{ width: 72, height: 72, borderRadius: '50%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Img src={staticFile('img/dojo-logo.png')} style={{ width: 58, height: 58 }} />
+      </div>
+    ) : (
+      <Img src={staticFile(oscuro ? 'img/dojo-logo-claro.png' : 'img/dojo-logo.png')} style={{ width: 64, height: 64 }} />
+    )}
     <div style={{ fontFamily: TIT, fontWeight: 800, fontSize: 40, letterSpacing: 2, color: oscuro ? '#fff' : D.negro }}>RATIO</div>
   </div>
 );
@@ -154,7 +161,7 @@ const Giro: React.FC = () => {
             position: 'absolute', left: 400 - 150, top: 210 - 150, width: 300, height: 300, borderRadius: 60, background: D.carbon,
             display: 'flex', alignItems: 'center', justifyContent: 'center', scale: `${junta}`, boxShadow: `0 24px 60px ${D.naranja}55`,
           }}>
-            <Img src={staticFile('img/torii-blanco.png')} style={{ width: 190, height: 190 }} />
+            <Img src={staticFile('img/dojo-logo-claro.png')} style={{ width: 190, height: 190 }} />
           </div>
         </div>
       </Caja>
@@ -234,7 +241,7 @@ const Beneficio: React.FC<{ n: string; lineas: Linea[]; fondo: string; texto: st
   const { ease } = useT();
   return (
     <AbsoluteFill style={{ background: fondo }}>
-      <Firma oscuro={oscuro} />
+      <Firma oscuro={oscuro} chapa={fondo === D.naranja} />
       <Caja>
         <div style={{ position: 'absolute', top: 110, fontFamily: TIT, fontWeight: 800, fontSize: 60, color: numero, opacity: ease(0, 0.2) }}>{n}</div>
         <Titular size={104} top={190} color={texto} lineas={lineas} />
@@ -305,10 +312,9 @@ const Cierre: React.FC = () => {
   const b = pop(0.7, 10);
   return (
     <AbsoluteFill style={{ background: D.carbon }}>
-      <Arcos x={SAFE.x + SAFE.w / 2} y={SAFE.y + 330} r={260 * k} />
-      <Caja style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', paddingTop: 200, boxSizing: 'border-box' }}>
-        <Img src={staticFile('img/torii-blanco.png')} style={{ width: 250, height: 250, scale: `${k}`, opacity: k }} />
-        <div style={{ fontFamily: TIT, fontWeight: 800, fontSize: 150, letterSpacing: 6, color: '#fff', lineHeight: 1, marginTop: 70, opacity: ease(0.2, 0.5) }}>RATIO</div>
+      <Caja style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', paddingTop: 170, boxSizing: 'border-box' }}>
+        <Img src={staticFile('img/dojo-logo-claro.png')} style={{ width: 330, height: 330, scale: `${k}`, opacity: k, rotate: `${(1 - k) * -90}deg` }} />
+        <div style={{ fontFamily: TIT, fontWeight: 800, fontSize: 150, letterSpacing: 6, color: '#fff', lineHeight: 1, marginTop: 40, opacity: ease(0.2, 0.5) }}>RATIO</div>
         <div style={{ fontFamily: TXT, fontWeight: 700, fontSize: 32, letterSpacing: 3, color: '#BDBDBD', marginTop: 14, opacity: ease(0.35, 0.65) }}>TABLEROS KANBAN · DOJO EVOLVE</div>
         <div style={{
           marginTop: 70, background: D.naranja, color: '#fff', fontFamily: TIT, fontWeight: 800, fontSize: 50, padding: '28px 48px', borderRadius: 999,
